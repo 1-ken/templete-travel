@@ -205,7 +205,7 @@
             .hero {
                 margin-top: 0;
                 min-height: auto;
-                padding: 30px 20px;
+                padding: 20px 15px;
             }
         }
 
@@ -236,7 +236,8 @@
 
         @media (max-width: 768px) {
             .hero h1 {
-                font-size: 32px;
+                font-size: 26px;
+                margin-bottom: 12px;
             }
         }
 
@@ -248,8 +249,8 @@
 
         @media (max-width: 768px) {
             .hero p {
-                font-size: 16px;
-                margin-bottom: 30px;
+                font-size: 14px;
+                margin-bottom: 20px;
             }
         }
 
@@ -260,6 +261,13 @@
             margin-bottom: 40px;
             flex-wrap: wrap;
             font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .trust-badges {
+                gap: 15px;
+                margin-bottom: 25px;
+            }
         }
 
         .trust-badge {
@@ -292,8 +300,10 @@
 
         @media (max-width: 768px) {
             .search-widget {
-                padding: 20px;
+                padding: 16px 15px;
                 border-radius: 8px;
+                margin: 0 -15px;
+                box-shadow: none;
             }
         }
 
@@ -303,6 +313,22 @@
             color: var(--heading);
         }
 
+        /* Date input specific styling for mobile */
+        input[type="date"],
+        input[type="time"],
+        input[type="datetime-local"] {
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            input[type="date"],
+            input[type="time"],
+            input[type="datetime-local"] {
+                font-size: 16px;
+                line-height: 1.5;
+            }
+        }
+
         .search-form {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr auto;
@@ -310,9 +336,16 @@
             align-items: end;
         }
 
+        @media (max-width: 1024px) {
+            .search-form {
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 10px;
+            }
+        }
+
         @media (max-width: 768px) {
             .search-form {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: 1fr;
                 gap: 10px;
             }
         }
@@ -323,10 +356,22 @@
             gap: 6px;
         }
 
+        @media (max-width: 768px) {
+            .form-group {
+                gap: 8px;
+            }
+        }
+
         .form-group label {
             font-size: 13px;
             font-weight: 600;
             color: var(--heading);
+        }
+
+        @media (max-width: 768px) {
+            .form-group label {
+                font-size: 12px;
+            }
         }
 
         .form-group input,
@@ -338,6 +383,22 @@
             font-family: inherit;
             background: var(--first-bg);
             color: var(--text);
+            width: 100%;
+            min-height: 40px;
+            -webkit-appearance: none;
+            appearance: none;
+            box-sizing: border-box;
+            max-width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .form-group input,
+            .form-group select {
+                padding: 12px 10px;
+                font-size: 16px;
+                min-height: 44px;
+                box-sizing: border-box;
+            }
         }
 
         .form-group input:focus,
@@ -345,6 +406,7 @@
             outline: none;
             border-color: var(--primary);
             background: var(--white);
+            box-shadow: 0 0 0 3px rgba(0, 93, 158, 0.1);
         }
 
         .autocomplete-list {
@@ -359,6 +421,12 @@
             overflow-y: auto;
             border-radius: 0 0 6px 6px;
             z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            .autocomplete-list {
+                max-height: 150px;
+            }
         }
 
         .autocomplete-list.active {
@@ -382,6 +450,13 @@
 
         .destination-input-wrapper {
             position: relative;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .destination-input-wrapper {
+                flex-direction: column;
+            }
         }
 
         .search-btn {
@@ -397,9 +472,16 @@
             grid-column: span 2;
         }
 
+        @media (max-width: 1024px) {
+            .search-btn {
+                grid-column: span 1;
+            }
+        }
+
         @media (max-width: 768px) {
             .search-btn {
-                grid-column: span 2;
+                grid-column: span 1;
+                padding: 12px 20px;
             }
         }
 
@@ -415,6 +497,13 @@
             padding: 0 20px;
         }
 
+        @media (max-width: 768px) {
+            .section {
+                margin: 40px auto;
+                padding: 0 15px;
+            }
+        }
+
         .section-title {
             font-size: 32px;
             font-weight: 700;
@@ -424,7 +513,7 @@
 
         @media (max-width: 768px) {
             .section-title {
-                font-size: 24px;
+                font-size: 22px;
                 margin-bottom: 20px;
             }
         }
@@ -434,6 +523,15 @@
             gap: 12px;
             margin-bottom: 30px;
             flex-wrap: wrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (max-width: 768px) {
+            .category-tabs {
+                gap: 8px;
+                margin-bottom: 20px;
+            }
         }
 
         .category-tab {
@@ -446,6 +544,14 @@
             font-weight: 600;
             transition: all 0.3s;
             font-size: 14px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 768px) {
+            .category-tab {
+                padding: 8px 14px;
+                font-size: 12px;
+            }
         }
 
         .category-tab:hover,
@@ -463,9 +569,16 @@
             margin-bottom: 40px;
         }
 
+        @media (max-width: 1024px) {
+            .tours-carousel {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
         @media (max-width: 768px) {
             .tours-carousel {
                 grid-template-columns: 1fr;
+                gap: 15px;
             }
         }
 
@@ -493,6 +606,12 @@
             color: var(--white);
             font-size: 14px;
             position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .tour-image {
+                height: 180px;
+            }
         }
 
         .tour-badge {
@@ -580,9 +699,16 @@
             gap: 30px;
         }
 
+        @media (max-width: 1024px) {
+            .filters-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
         @media (max-width: 768px) {
             .filters-grid {
                 grid-template-columns: 1fr;
+                gap: 20px;
             }
         }
 
@@ -643,8 +769,8 @@
 
         @media (max-width: 768px) {
             .reviews-section {
-                padding: 40px 20px;
-                margin: 40px 0;
+                padding: 30px 15px;
+                margin: 30px 0;
             }
         }
 
@@ -776,7 +902,7 @@
 
         @media (max-width: 768px) {
             .resources-section {
-                padding: 40px 20px;
+                padding: 30px 15px;
             }
         }
 
@@ -786,6 +912,13 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .resources-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
         }
 
         .resource-card {
@@ -846,7 +979,7 @@
 
         @media (max-width: 768px) {
             .partners-section {
-                padding: 40px 20px;
+                padding: 30px 15px;
             }
         }
 
@@ -860,6 +993,13 @@
             grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 20px;
             align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .partners-carousel {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
         }
 
         .partner-logo {
@@ -886,7 +1026,7 @@
 
         @media (max-width: 768px) {
             footer {
-                padding: 40px 20px 100px;
+                padding: 30px 15px 100px;
             }
         }
 
@@ -900,6 +1040,13 @@
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 40px;
             margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
         }
 
         .footer-section h3 {
@@ -1028,35 +1175,103 @@
             position: relative;
             max-height: 90vh;
             overflow-y: auto;
+            box-sizing: border-box;
         }
 
         @media (max-width: 768px) {
             .modal-content {
-                padding: 24px;
+                padding: 12px 12px 15px 12px;
+                border-radius: 8px;
+                width: calc(100% - 24px);
+                max-height: 90vh;
+                box-sizing: border-box;
             }
         }
 
         .modal-close {
             position: absolute;
-            top: 16px;
-            right: 16px;
+            top: 12px;
+            right: 12px;
             background: none;
             border: none;
             font-size: 28px;
             cursor: pointer;
             color: var(--light);
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+        }
+
+        @media (max-width: 768px) {
+            .modal-close {
+                top: 10px;
+                right: 10px;
+                font-size: 24px;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .modal-header {
+                margin-bottom: 20px;
+                padding-bottom: 12px;
+                margin-top: 8px;
+            }
+        }
+
+        .modal-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 768px) {
+            .modal-logo {
+                font-size: 18px;
+                margin-right: 10px;
+            }
         }
 
         .modal h2 {
             font-size: 24px;
             color: var(--heading);
             margin-bottom: 8px;
+            margin-top: 0;
+        }
+
+        @media (max-width: 768px) {
+            .modal h2 {
+                font-size: 20px;
+                margin-bottom: 6px;
+            }
+        }
         }
 
         .modal-subtitle {
             font-size: 13px;
             color: var(--light);
             margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .modal-subtitle {
+                font-size: 12px;
+                margin-bottom: 18px;
+            }
         }
 
         .form-field {
@@ -1066,10 +1281,23 @@
             margin-bottom: 16px;
         }
 
+        @media (max-width: 768px) {
+            .form-field {
+                gap: 6px;
+                margin-bottom: 12px;
+            }
+        }
+
         .form-field label {
             font-size: 14px;
             font-weight: 600;
             color: var(--heading);
+        }
+
+        @media (max-width: 768px) {
+            .form-field label {
+                font-size: 13px;
+            }
         }
 
         .form-field input {
@@ -1078,12 +1306,22 @@
             border-radius: 6px;
             font-size: 14px;
             font-family: inherit;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 768px) {
+            .form-field input {
+                padding: 12px 10px;
+                font-size: 16px;
+                min-height: 44px;
+            }
         }
 
         .form-field input:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(0,93,158,0.1);
+            box-shadow: 0 0 0 3px rgba(0, 93, 158, 0.1);
         }
 
         .form-field.error input {
@@ -1847,6 +2085,9 @@
 <div class="modal" id="accountModal">
     <div class="modal-content">
         <button class="modal-close" onclick="closeAccountModal()">×</button>
+        <div class="modal-header">
+            <div class="modal-logo">VistaVoyage</div>
+        </div>
         <h2>Create Your Account</h2>
         <p class="modal-subtitle">Join VistaVoyage to start booking amazing trips</p>
         
