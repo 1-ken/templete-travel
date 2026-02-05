@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>VistaVoyage Travel Group - Navigating dreams, endless Vistas!</title>
+    <meta name="description" content="Choose VistaVoyage Travel Group for a travel experience that goes beyond expectations. We don't just navigate dreams; we transform them">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #005d9e;
+            --primary-hover: #ffc857;
+            --secondary: #1abc9c;
+            --heading: #111B19;
+            --text: #444444;
+            --light: #999999;
+            --border: #E6E6E6;
+            --first-bg: #F5F5F5;
+            --second-bg: #F2FBFA;
+            --dark-bg: #1A1A3D;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'HK Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text);
+            line-height: 1.63;
+            overflow-x: hidden;
+        }
+
+        /* ==================== DESKTOP STICKY HEADER ==================== */
+        header.sticky-header {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 900;
+            padding: 12px 0;
+        }
+
+        @media (min-width: 769px) {
+            header.sticky-header {
+                display: flex;
+            }
+        }
+
+        .header-container {
+            max-width: 1296px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 140px;
+        }
+
+        .header-search {
+            flex: 1;
+            display: flex;
+            gap: 8px;
+            max-width: 400px;
+        }
+
+        .header-search input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 14px;
+            background: var(--first-bg);
+        }
+
+        .header-search button {
+            padding: 8px 16px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .header-search button:hover {
+            background: var(--primary-hover);
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .header-actions a,
+        .header-actions button {
+            padding: 8px 16px;
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .header-actions a:hover,
+        .header-actions button:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* ==================== MOBILE BOTTOM NAVIGATION ==================== */
+        nav.bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            z-index: 800;
+            padding: max(8px, env(safe-area-inset-bottom));
+        }
+
+        @media (max-width: 768px) {
+            nav.bottom-nav {
+                display: flex;
+            }
+        }
+
+        .bottom-nav-items {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 100%;
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 8px;
+            color: var(--light);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            min-width: 60px;
+            transition: color 0.3s;
+        }
+
+        .bottom-nav-item:hover,
+        .bottom-nav-item.active {
+            color: var(--primary);
+        }
+
+        .bottom-nav-item svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        nav.bottom-nav.hidden {
+            display: none !important;
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, #003d66 100%);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                margin-top: 0;
+                min-height: auto;
+                padding: 30px 20px;
+            }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:rgba(255,200,87,0.1);stop-opacity:1" /><stop offset="100%" style="stop-color:rgba(0,0,0,0.2);stop-opacity:1" /></linearGradient></defs><rect fill="url(%23grad)" width="1200" height="600"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 1296px;
+            width: 100%;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 768px) {
+            .hero p {
+                font-size: 16px;
+                margin-bottom: 30px;
+            }
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            font-size: 14px;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .trust-badge-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        /* ==================== SEARCH WIDGET ==================== */
+        .search-widget {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--text);
+        }
+
+        @media (max-width: 768px) {
+            .search-widget {
+                padding: 20px;
+                border-radius: 8px;
+            }
+        }
+
+        .search-widget h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--heading);
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr auto;
+            gap: 12px;
+            align-items: end;
+        }
+
+        @media (max-width: 768px) {
+            .search-form {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--heading);
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            background: var(--first-bg);
+            color: var(--text);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+        }
+
+        .autocomplete-list {
+            display: none;
+            position: absolute;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-top: none;
+            list-style: none;
+            width: 100%;
+            max-height: 200px;
+            overflow-y: auto;
+            border-radius: 0 0 6px 6px;
+            z-index: 100;
+        }
+
+        .autocomplete-list.active {
+            display: block;
+        }
+
+        .autocomplete-list li {
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .autocomplete-list li:last-child {
+            border-bottom: none;
+        }
+
+        .autocomplete-list li:hover {
+            background: var(--first-bg);
+        }
+
+        .destination-input-wrapper {
+            position: relative;
+        }
+
+        .search-btn {
+            padding: 10px 24px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.3s;
+            grid-column: span 2;
+        }
+
+        @media (max-width: 768px) {
+            .search-btn {
+                grid-column: span 2;
+            }
+        }
+
+        .search-btn:hover {
+            background: var(--primary-hover);
+            color: var(--primary);
+        }
+
+        /* ==================== TOUR CATEGORIES ==================== */
+        .section {
+            max-width: 1296px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--heading);
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 10px 20px;
+            border: 2px solid var(--border);
+            background: var(--white);
+            color: var(--text);
+            border-radius: 24px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .category-tab:hover,
+        .category-tab.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        /* ==================== TOURS CAROUSEL ==================== */
+        .tours-carousel {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .tours-carousel {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tour-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .tour-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 14px;
+            position: relative;
+        }
+
+        .tour-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--primary-hover);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tour-content {
+            padding: 20px;
+        }
+
+        .tour-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--heading);
+            margin-bottom: 8px;
+        }
+
+        .tour-duration {
+            font-size: 13px;
+            color: var(--light);
+            margin-bottom: 12px;
+        }
+
+        .tour-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .stars {
+            color: var(--primary-hover);
+            letter-spacing: 2px;
+        }
+
+        .tour-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .tour-price-label {
+            font-size: 12px;
+            color: var(--light);
+            font-weight: 400;
+        }
+
+        .tour-cta {
+            width: 100%;
+            padding: 10px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .tour-cta:hover {
+            background: var(--primary-hover);
+            color: var(--primary);
+        }
+
+        /* ==================== FILTER SIDEBAR ==================== */
+        .filters-section {
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 2px solid var(--border);
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .filter-group h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .filter-option input {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            font-size: 14px;
+            flex: 1;
+        }
+
+        .filter-range {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-range input {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        /* ==================== REVIEWS SECTION ==================== */
+        .reviews-section {
+            background: var(--second-bg);
+            padding: 60px 20px;
+            margin: 60px 0;
+        }
+
+        @media (max-width: 768px) {
+            .reviews-section {
+                padding: 40px 20px;
+                margin: 40px 0;
+            }
+        }
+
+        .reviews-container {
+            max-width: 1296px;
+            margin: 0 auto;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        .reviews-carousel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .review-author {
+            font-weight: 600;
+            color: var(--heading);
+        }
+
+        .review-date {
+            font-size: 12px;
+            color: var(--light);
+        }
+
+        .review-stars {
+            color: var(--primary-hover);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .review-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        .reviews-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: var(--white);
+            border-radius: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* ==================== LIVE BOOKINGS TICKER ==================== */
+        .bookings-ticker {
+            background: var(--dark-bg);
+            color: var(--white);
+            padding: 16px 20px;
+            font-size: 14px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+
+        .ticker-label {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .ticker-item {
+            padding: 8px 0;
+            opacity: 0.9;
+            animation: slideUp 0.5s ease-in-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== RESOURCES SECTION ==================== */
+        .resources-section {
+            padding: 60px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .resources-section {
+                padding: 40px 20px;
+            }
+        }
+
+        .resources-grid {
+            max-width: 1296px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .resource-card {
+            background: var(--first-bg);
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            background: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .resource-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .resource-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--heading);
+            margin-bottom: 8px;
+        }
+
+        .resource-desc {
+            font-size: 13px;
+            color: var(--light);
+            margin-bottom: 16px;
+        }
+
+        .resource-download {
+            padding: 8px 16px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .resource-download:hover {
+            background: var(--primary-hover);
+            color: var(--primary);
+        }
+
+        /* ==================== PARTNERS CAROUSEL ==================== */
+        .partners-section {
+            padding: 60px 20px;
+            background: var(--second-bg);
+        }
+
+        @media (max-width: 768px) {
+            .partners-section {
+                padding: 40px 20px;
+            }
+        }
+
+        .partners-container {
+            max-width: 1296px;
+            margin: 0 auto;
+        }
+
+        .partners-carousel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            align-items: center;
+        }
+
+        .partner-logo {
+            height: 60px;
+            background: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--light);
+            font-weight: 600;
+            text-align: center;
+            padding: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: var(--heading);
+            color: var(--white);
+            padding: 60px 20px 120px;
+        }
+
+        @media (max-width: 768px) {
+            footer {
+                padding: 40px 20px 100px;
+            }
+        }
+
+        .footer-container {
+            max-width: 1296px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-hover);
+        }
+
+        .footer-contact {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: background 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary-hover);
+            color: var(--primary);
+        }
+
+        .footer-divider {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 20px;
+            font-size: 13px;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        .footer-newsletter {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .footer-newsletter input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            font-size: 14px;
+        }
+
+        .footer-newsletter input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .footer-newsletter button {
+            padding: 10px 16px;
+            background: var(--primary-hover);
+            color: var(--primary);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .footer-newsletter button:hover {
+            background: var(--white);
+        }
+
+        /* ==================== ACCOUNT MODAL ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                padding: 24px;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--light);
+        }
+
+        .modal h2 {
+            font-size: 24px;
+            color: var(--heading);
+            margin-bottom: 8px;
+        }
+
+        .modal-subtitle {
+            font-size: 13px;
+            color: var(--light);
+            margin-bottom: 24px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .form-field label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--heading);
+        }
+
+        .form-field input {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-field input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0,93,158,0.1);
+        }
+
+        .form-field.error input {
+            border-color: #d32f2f;
+        }
+
+        .error-message {
+            font-size: 12px;
+            color: #d32f2f;
+            display: none;
+        }
+
+        .form-field.error .error-message {
+            display: block;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background: var(--first-bg);
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+
+        .signup-btn:hover {
+            background: var(--primary-hover);
+            color: var(--primary);
+        }
+
+        .login-link {
+            text-align: center;
+            font-size: 13px;
+            color: var(--light);
+            margin-top: 16px;
+        }
+
+        .login-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ==================== CHAT WIDGET ==================== */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 700;
+            font-family: inherit;
+        }
+
+        @media (max-width: 768px) {
+            .chat-widget {
+                bottom: 80px;
+                right: 10px;
+                left: 10px;
+            }
+        }
+
+        .chat-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,93,158,0.3);
+            font-size: 24px;
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .chat-icon:hover {
+            background: var(--primary-hover);
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .chat-icon.unread::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #d32f2f;
+            border-radius: 50%;
+            top: 0;
+            right: 0;
+            border: 2px solid var(--white);
+        }
+
+        .chat-window {
+            display: none;
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 380px;
+            height: 600px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+            flex-direction: column;
+        }
+
+        @media (max-width: 768px) {
+            .chat-window {
+                position: fixed;
+                bottom: 0;
+                right: 0;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 80px);
+                border-radius: 12px 12px 0 0;
+            }
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 16px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .chat-status {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            display: flex;
+            gap: 8px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 75%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .message.user .message-bubble {
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 12px 4px 12px 12px;
+        }
+
+        .message.agent .message-bubble {
+            background: var(--first-bg);
+            color: var(--text);
+            border-radius: 4px 12px 12px 12px;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--light);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounce {
+            0%, 60%, 100% {
+                opacity: 0.5;
+                transform: translateY(0);
+            }
+            30% {
+                opacity: 1;
+                transform: translateY(-8px);
+            }
+        }
+
+        .chat-quick-replies {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 0 12px 12px;
+        }
+
+        .quick-reply {
+            padding: 8px 12px;
+            background: var(--first-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .quick-reply:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .chat-input-area {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: inherit;
+            resize: none;
+            max-height: 80px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .chat-send {
+            padding: 10px 14px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background 0.3s;
+        }
+
+        .chat-send:hover {
+            background: var(--primary-hover);
+            color: var(--primary);
+        }
+
+        .chat-send:disabled {
+            background: var(--light);
+            cursor: not-allowed;
+        }
+
+        /* ==================== BREADCRUMB ==================== */
+        .breadcrumb {
+            display: none;
+            padding: 12px 0;
+            font-size: 13px;
+            color: var(--light);
+            max-width: 1296px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 769px) {
+            .breadcrumb {
+                display: flex;
+            }
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 4px;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            margin: 0 4px;
+        }
+
+        /* ==================== UTILITIES ==================== */
+        .hidden {
+            display: none !important;
+        }
+
+        .container {
+            max-width: 1296px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- DESKTOP STICKY HEADER -->
+<header class="sticky-header">
+    <div class="header-container">
+        <div class="header-logo">VistaVoyage</div>
+        <div class="header-search">
+            <input type="text" id="headerSearchInput" placeholder="Search destinations...">
+            <button onclick="openSearchModal()">Search</button>
+        </div>
+        <div class="header-actions">
+            <a href="#" onclick="openAccountModal(event)">Login</a>
+            <button onclick="openChat()">💬 Chat</button>
+        </div>
+    </div>
+</header>
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+    <div class="bottom-nav-items">
+        <a class="bottom-nav-item active" href="#home" onclick="scrollToHome(event)">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+        </a>
+        <a class="bottom-nav-item" href="#" onclick="openSearchModal(event)">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M15.5 1h-8C6.12 1 5 2.12 5 3.5v17C5 21.88 6.12 23 7.5 23h8c1.38 0 2.5-1.12 2.5-2.5v-17C18 2.12 16.88 1 15.5 1zm-4 21c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5-4H7V4h9v14z"/></svg>
+            <span>Search</span>
+        </a>
+        <a class="bottom-nav-item" href="#tours">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54-2.16-2.66c-.23-.29-.62-.29-.84 0l-1.07 1.32c-.23.29-.03.71.34.71h5.63c.37 0 .57-.42.34-.71l-1.07-1.32c-.23-.29-.62-.29-.84 0z"/></svg>
+            <span>Destinations</span>
+        </a>
+        <a class="bottom-nav-item" href="#" onclick="openChat(event)">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 8H6v-2h8v2zm6-6H6v-2h14v2z"/></svg>
+            <span>Chat</span>
+        </a>
+        <a class="bottom-nav-item" href="#" onclick="openAccountModal(event)">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            <span>Account</span>
+        </a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Navigating Dreams, Endless Vistas</h1>
+        <p>Discover extraordinary travel experiences that transform your journey into unforgettable memories</p>
+        
+        <div class="trust-badges">
+            <div class="trust-badge">
+                <div class="trust-badge-icon">⭐</div>
+                <div>
+                    <div style="font-weight: 600;">4.9/5 Rating</div>
+                    <div style="font-size: 12px; opacity: 0.9;">1,200+ Reviews</div>
+                </div>
+            </div>
+            <div class="trust-badge">
+                <div class="trust-badge-icon">🛡️</div>
+                <div>
+                    <div style="font-weight: 600;">24/7 Support</div>
+                    <div style="font-size: 12px; opacity: 0.9;">Always Here for You</div>
+                </div>
+            </div>
+            <div class="trust-badge">
+                <div class="trust-badge-icon">✓</div>
+                <div>
+                    <div style="font-weight: 600;">Best Price</div>
+                    <div style="font-size: 12px; opacity: 0.9;">Guaranteed Deals</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-widget">
+            <h2>Find Your Perfect Adventure</h2>
+            <form class="search-form" onsubmit="handleSearch(event)">
+                <div class="form-group destination-input-wrapper">
+                    <label for="destination">Destination</label>
+                    <input 
+                        type="text" 
+                        id="destination" 
+                        placeholder="Where to?" 
+                        required
+                        oninput="handleDestinationInput(this.value)"
+                    >
+                    <ul class="autocomplete-list" id="autocompleteList"></ul>
+                </div>
+                <div class="form-group">
+                    <label for="checkIn">Check-in</label>
+                    <input type="date" id="checkIn" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkOut">Check-out</label>
+                    <input type="date" id="checkOut" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Guests</label>
+                    <select id="guests" required>
+                        <option value="">Select</option>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4+ Guests</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="tripType">Trip Type</label>
+                    <select id="tripType" required>
+                        <option value="">Select</option>
+                        <option value="safari">Safari</option>
+                        <option value="beach">Beach</option>
+                        <option value="cultural">Cultural</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="luxury">Luxury</option>
+                    </select>
+                </div>
+                <button type="submit" class="search-btn">🔍 Search Tours</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb" style="padding: 20px 0; margin: 0 auto; max-width: 1296px; padding: 0 20px;">
+    <a href="#home">Home</a>
+    <span>/</span>
+    <span id="breadcrumbCurrent">Tours</span>
+</div>
+
+<!-- TOURS SECTION -->
+<section class="section">
+    <h2 class="section-title">Explore Our Tours</h2>
+    
+    <div class="bookings-ticker" id="bookingsTicker">
+        <div class="ticker-label">✈️ Live Bookings</div>
+        <div class="ticker-item" id="tickerContent">Jane booked Maasai Mara Safari 2 hours ago</div>
+    </div>
+
+    <div class="category-tabs">
+        <button class="category-tab active" onclick="filterTours('all')">All Tours</button>
+        <button class="category-tab" onclick="filterTours('safari')">Safari Tours</button>
+        <button class="category-tab" onclick="filterTours('beach')">Beach Getaways</button>
+        <button class="category-tab" onclick="filterTours('cultural')">Cultural Experiences</button>
+        <button class="category-tab" onclick="filterTours('group')">Group Tours</button>
+        <button class="category-tab" onclick="filterTours('deals')">Last-Minute Deals</button>
+    </div>
+
+    <div class="tours-carousel" id="toursCarousel">
+        <!-- Tours will be populated by JavaScript -->
+    </div>
+
+    <!-- FILTERS SECTION -->
+    <div class="filters-section">
+        <h3 style="font-size: 20px; color: var(--heading); margin-bottom: 20px;">Refine Your Search</h3>
+        <div class="filters-grid">
+            <div class="filter-group">
+                <h3>Budget Range</h3>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="budget-economy" value="economy">
+                        <label for="budget-economy">Budget ($350-$700)</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="budget-midrange" value="midrange">
+                        <label for="budget-midrange">Mid-Range ($700-$1,200)</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="budget-luxury" value="luxury">
+                        <label for="budget-luxury">Luxury ($1,200+)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Trip Duration</h3>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="duration-halfday" value="halfday">
+                        <label for="duration-halfday">Half-Day (4 hrs)</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="duration-1day" value="1day">
+                        <label for="duration-1day">1 Day</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="duration-3day" value="3day">
+                        <label for="duration-3day">3-5 Days</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="duration-week" value="week">
+                        <label for="duration-week">7+ Days</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Experience Type</h3>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="exp-wildlife" value="wildlife">
+                        <label for="exp-wildlife">Wildlife</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="exp-adventure" value="adventure">
+                        <label for="exp-adventure">Adventure</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="exp-relaxation" value="relaxation">
+                        <label for="exp-relaxation">Relaxation</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="exp-family" value="family">
+                        <label for="exp-family">Family-Friendly</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Best Season</h3>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="season-dry" value="dry">
+                        <label for="season-dry">Dry Season (Jun-Oct)</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="season-wet" value="wet">
+                        <label for="season-wet">Wet Season (Nov-May)</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="season-anytime" value="anytime">
+                        <label for="season-anytime">Anytime</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS SECTION -->
+<section class="reviews-section">
+    <div class="reviews-container">
+        <h2 class="section-title">What Travelers Say</h2>
+        <div class="reviews-grid">
+            <div class="reviews-carousel" id="reviewsCarousel">
+                <!-- Reviews will be populated by JavaScript -->
+            </div>
+            <div class="reviews-stats">
+                <div class="stat-item">
+                    <div class="stat-label">Google Reviews Rating</div>
+                    <div class="stat-value">4.9 ⭐</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Total Reviews</div>
+                    <div class="stat-value">1,200+</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Customers Served</div>
+                    <div class="stat-value">5,000+</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Destinations</div>
+                    <div class="stat-value">50+</div>
+                </div>
+                <div style="padding: 16px; background: var(--white); border-radius: 8px; text-align: center;">
+                    <p style="font-size: 12px; color: var(--light); margin-bottom: 12px;">Featured On</p>
+                    <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                        <span style="padding: 6px 12px; background: var(--first-bg); border-radius: 4px; font-size: 12px; font-weight: 600;">Google</span>
+                        <span style="padding: 6px 12px; background: var(--first-bg); border-radius: 4px; font-size: 12px; font-weight: 600;">TripAdvisor</span>
+                        <span style="padding: 6px 12px; background: var(--first-bg); border-radius: 4px; font-size: 12px; font-weight: 600;">SafariBookings</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RESOURCES SECTION -->
+<section class="resources-section">
+    <div class="container">
+        <h2 class="section-title">Travel Resources</h2>
+        <div class="resources-grid">
+            <div class="resource-card">
+                <div class="resource-icon">📘</div>
+                <h3 class="resource-title">Destination Guides</h3>
+                <p class="resource-desc">Comprehensive guides to popular destinations with local tips and insights</p>
+                <button class="resource-download" onclick="downloadResource('Destination Guides')">Download PDF</button>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎒</div>
+                <h3 class="resource-title">Packing Checklists</h3>
+                <p class="resource-desc">Essential packing lists for different trip types and seasons</p>
+                <button class="resource-download" onclick="downloadResource('Packing Checklist')">Download PDF</button>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📋</div>
+                <h3 class="resource-title">Booking Guide</h3>
+                <p class="resource-desc">Step-by-step guide to making your first booking with VistaVoyage</p>
+                <button class="resource-download" onclick="downloadResource('Booking Guide')">Download PDF</button>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🛡️</div>
+                <h3 class="resource-title">Travel Insurance</h3>
+                <p class="resource-desc">Information on recommended travel insurance providers</p>
+                <button class="resource-download" onclick="downloadResource('Travel Insurance Guide')">Download PDF</button>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🗺️</div>
+                <h3 class="resource-title">Itinerary Templates</h3>
+                <p class="resource-desc">Customizable itinerary templates for planning your trip</p>
+                <button class="resource-download" onclick="downloadResource('Itinerary Template')">Download PDF</button>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎫</div>
+                <h3 class="resource-title">Visa Requirements</h3>
+                <p class="resource-desc">Visa and documentation requirements by country</p>
+                <button class="resource-download" onclick="downloadResource('Visa Guide')">Download PDF</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PARTNERS SECTION -->
+<section class="partners-section">
+    <div class="partners-container">
+        <h2 class="section-title">Our Partners & Affiliates</h2>
+        <div class="partners-carousel" id="partnersCarousel">
+            <!-- Partners will be populated by JavaScript -->
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>About VistaVoyage</h3>
+                <p style="font-size: 14px; line-height: 1.8; margin-bottom: 16px;">
+                    We are a distinguished travel management company specializing in tours, destination management, and unforgettable travel experiences since 2015.
+                </p>
+                <div class="footer-social">
+                    <a href="https://facebook.com" target="_blank" title="Facebook">f</a>
+                    <a href="https://twitter.com" target="_blank" title="Twitter">𝕏</a>
+                    <a href="https://instagram.com" target="_blank" title="Instagram">📷</a>
+                    <a href="https://youtube.com" target="_blank" title="YouTube">▶</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#tours">Tours & Packages</a></li>
+                    <li><a href="#">Destinations</a></li>
+                    <li><a href="#">Blog & Travel Tips</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <div class="footer-contact">
+                    <p>📞 +254 790 644 745</p>
+                    <p>📧 info@vistavoyagetravel.group</p>
+                    <p>🏢 Applewood Adams, 9th Floor<br>Office 904A<br>Ngong Road, Nairobi<br>Kenya</p>
+                    <p style="font-size: 12px; margin-top: 12px;">⏰ 24/7 Customer Support</p>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p style="font-size: 13px; margin-bottom: 12px;">Subscribe for exclusive deals and travel tips</p>
+                <div class="footer-newsletter">
+                    <input type="email" placeholder="Your email" id="newsletterEmail">
+                    <button onclick="subscribeNewsletter()">Subscribe</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-divider">
+            <p>&copy; 2026 VistaVoyage Travel Group. All rights reserved. | <a href="#" style="color: var(--primary-hover);">Privacy Policy</a> | <a href="#" style="color: var(--primary-hover);">Terms of Service</a></p>
+        </div>
+    </div>
+</footer>
+
+<!-- ACCOUNT MODAL -->
+<div class="modal" id="accountModal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeAccountModal()">×</button>
+        <h2>Create Your Account</h2>
+        <p class="modal-subtitle">Join VistaVoyage to start booking amazing trips</p>
+        
+        <form onsubmit="handleSignup(event)">
+            <div class="form-field">
+                <label>Full Name</label>
+                <input type="text" placeholder="John Doe" required>
+                <div class="error-message">Please enter your full name</div>
+            </div>
+
+            <div class="form-field">
+                <label>Email Address</label>
+                <input type="email" placeholder="john@example.com" required>
+                <div class="error-message">Please enter a valid email</div>
+            </div>
+
+            <div class="form-field">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="+254 790 644 745" required>
+                <div class="error-message">Please enter a valid phone number</div>
+            </div>
+
+            <div class="form-field">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••" required>
+                <div class="error-message">Password must be at least 6 characters</div>
+            </div>
+
+            <div class="social-login">
+                <button type="button" class="social-btn" onclick="loginWith('google')">
+                    🔗 Google
+                </button>
+                <button type="button" class="social-btn" onclick="loginWith('facebook')">
+                    🔗 Facebook
+                </button>
+            </div>
+
+            <button type="submit" class="signup-btn">Create Account</button>
+        </form>
+
+        <div class="login-link">
+            Already have an account? <a onclick="toggleLoginMode()">Login here</a>
+        </div>
+    </div>
+</div>
+
+<!-- CHAT WIDGET -->
+<div class="chat-widget" id="chatWidget">
+    <div class="chat-icon" id="chatIcon" onclick="toggleChat()">💬</div>
+    
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div>
+                <h3>VistaVoyage Support</h3>
+                <div class="chat-status" id="chatStatus">🟢 Agent is online</div>
+            </div>
+            <button class="chat-close" onclick="closeChat()">×</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message agent">
+                <div class="message-bubble">👋 Hi there! Welcome to VistaVoyage. How can we help you today?</div>
+            </div>
+        </div>
+
+        <div class="chat-quick-replies" id="chatQuickReplies">
+            <button class="quick-reply" onclick="handleQuickReply('pricing')">💰 Pricing</button>
+            <button class="quick-reply" onclick="handleQuickReply('availability')">📅 Availability</button>
+            <button class="quick-reply" onclick="handleQuickReply('booking')">🎫 Booking Process</button>
+            <button class="quick-reply" onclick="handleQuickReply('whatsapp')">📱 WhatsApp Me</button>
+        </div>
+
+        <div class="chat-input-area">
+            <textarea 
+                class="chat-input" 
+                id="chatInput" 
+                placeholder="Type your message..." 
+                rows="1"
+                onkeypress="handleChatKeyPress(event)"
+            ></textarea>
+            <button class="chat-send" id="chatSendBtn" onclick="sendChatMessage()">→</button>
+        </div>
+    </div>
+</div>
+
+<!-- MOCK DATA & JAVASCRIPT -->
+<script>
+    // ==================== MOCK DATA ====================
+    const mockData = {
+        destinations: [
+            'Maasai Mara National Reserve',
+            'Amboseli National Park',
+            'Tsavo National Park',
+            'Mnarani Marine Turtles',
+            'Mount Kenya',
+            'Lake Naivasha',
+            'Rift Valley',
+            'Samburu National Reserve',
+            'Hell\'s Gate National Park',
+            'Masai Village Cultural Experience'
+        ],
+
+        tours: [
+            {
+                id: 1,
+                title: 'Maasai Mara Wildlife Safari',
+                destination: 'Maasai Mara',
+                duration: '3-5 Days',
+                price: 1200,
+                rating: 4.9,
+                reviews: 450,
+                badge: 'Popular',
+                category: 'safari',
+                image: 'Maasai Mara Safari'
+            },
+            {
+                id: 2,
+                title: 'Amboseli Elephant Encounter',
+                destination: 'Amboseli National Park',
+                duration: '2 Days',
+                price: 850,
+                rating: 4.8,
+                reviews: 320,
+                badge: 'Featured',
+                category: 'safari',
+                image: 'Amboseli Park'
+            },
+            {
+                id: 3,
+                title: 'Beach Paradise Retreat',
+                destination: 'Mombasa & Diani Beach',
+                duration: '5 Days',
+                price: 950,
+                rating: 4.7,
+                reviews: 280,
+                badge: 'Bestseller',
+                category: 'beach',
+                image: 'Beach Resort'
+            },
+            {
+                id: 4,
+                title: 'Masai Village Cultural Tour',
+                destination: 'Maasai Mara Region',
+                duration: '1 Day',
+                price: 450,
+                rating: 4.9,
+                reviews: 510,
+                badge: 'Trending',
+                category: 'cultural',
+                image: 'Cultural Village'
+            },
+            {
+                id: 5,
+                title: 'Mount Kenya Adventure Trek',
+                destination: 'Mount Kenya',
+                duration: '4 Days',
+                price: 1400,
+                rating: 4.8,
+                reviews: 190,
+                badge: 'Adventure',
+                category: 'adventure',
+                image: 'Mountain Trek'
+            },
+            {
+                id: 6,
+                title: 'Tsavo East & West Safari',
+                destination: 'Tsavo National Park',
+                duration: '3 Days',
+                price: 920,
+                rating: 4.6,
+                reviews: 260,
+                badge: 'Great Value',
+                category: 'safari',
+                image: 'Tsavo Safari'
+            },
+            {
+                id: 7,
+                title: 'Last-Minute Coastal Escape',
+                destination: 'Lamu Island',
+                duration: '2 Days',
+                price: 599,
+                rating: 4.7,
+                reviews: 140,
+                badge: 'Deal',
+                category: 'deals',
+                image: 'Island Escape'
+            },
+            {
+                id: 8,
+                title: 'Group Wildlife Photography Tour',
+                destination: 'Serengeti Extension',
+                duration: '6 Days',
+                price: 2100,
+                rating: 5.0,
+                reviews: 85,
+                badge: 'Luxury',
+                category: 'group',
+                image: 'Photography Tour'
+            }
+        ],
+
+        reviews: [
+            {
+                author: 'Sarah Johnson',
+                rating: 5,
+                text: 'An absolutely incredible experience! The guides were knowledgeable, the accommodations were pristine, and the wildlife sightings exceeded all expectations. Highly recommend VistaVoyage!',
+                date: '2 weeks ago'
+            },
+            {
+                author: 'Michael Chen',
+                rating: 5,
+                text: 'From booking to the last day of my safari, everything was seamlessly organized. The customer service team was responsive and helpful. Definitely booking another trip!',
+                date: '1 month ago'
+            },
+            {
+                author: 'Emma Wilson',
+                rating: 4,
+                text: 'Amazing destinations and wonderful local experiences. The cultural village tour was a highlight. Would give 5 stars but transportation could have been smoother.',
+                date: '6 weeks ago'
+            },
+            {
+                author: 'David Okonkwo',
+                rating: 5,
+                text: 'Best travel company I\'ve worked with. They went above and beyond to customize our itinerary. Staff was friendly, professional, and genuinely cared about our experience.',
+                date: '2 months ago'
+            }
+        ],
+
+        bookingNotifications: [
+            'Jane booked Maasai Mara Safari',
+            'Marcus reserved Beach Paradise Retreat',
+            'Linda confirmed Mount Kenya Trek',
+            'Ahmed selected Cultural Village Tour',
+            'Priya booked Tsavo Safari Experience'
+        ],
+
+        partners: [
+            'Ethiopian Airlines',
+            'Kenya Airways',
+            'Qatar Airways',
+            'Jambojet',
+            'SafariBookings',
+            'TripAdvisor',
+            'Google',
+            'Safaribooking',
+            'AAR Insurance',
+            'AIG Insurance',
+            'PACIS',
+            'Amadeus',
+            'Travelport',
+            'Kenya Tourism Board',
+            'Magical Kenya',
+            'KCB Bank'
+        ],
+
+        chatResponses: {
+            pricing: {
+                quick: 'Would you like to know about pricing for a specific tour?',
+                options: [
+                    'Our tours range from $350 for half-day experiences to $2,100 for luxury 6-day packages.',
+                    'Pricing includes: accommodation, meals, guide services, park fees, and transportation.',
+                    'Would you like a custom quote? I can help you find tours within your budget!'
+                ]
+            },
+            availability: {
+                quick: 'Which dates are you interested in?',
+                options: [
+                    'We operate tours year-round! The dry season (June-October) is peak for wildlife viewing.',
+                    'The wet season (November-May) offers lush landscapes and fewer crowds.',
+                    'Peak season pricing: June-October. Low season: November-May with special discounts.'
+                ]
+            },
+            booking: {
+                quick: 'Let me walk you through our booking process.',
+                options: [
+                    '1. Search for your preferred tour and dates',
+                    '2. Select your tour and number of participants',
+                    '3. Add your details and special requests',
+                    '4. Choose your payment method',
+                    '5. Confirmation sent within 24 hours. Your adventure begins!'
+                ]
+            },
+            whatsapp: {
+                quick: 'You\'ll receive a WhatsApp message shortly! Our team will contact you at +254 790 644 745.',
+                options: [
+                    'Thank you for choosing VistaVoyage! One of our travel specialists will be in touch shortly via WhatsApp.',
+                    'This ensures direct, real-time communication for your booking and any questions.'
+                ]
+            },
+            default: {
+                quick: 'Thanks for reaching out!',
+                options: [
+                    'I\'m here to help with any questions about our tours and services.',
+                    'Feel free to ask about specific destinations, pricing, availability, or our booking process.',
+                    'If you need more detailed assistance, I can connect you with a specialist!'
+                ]
+            }
+        }
+    };
+
+    // ==================== UTILITY FUNCTIONS ====================
+    
+    // Set minimum date to today
+    document.addEventListener('DOMContentLoaded', function() {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkIn').setAttribute('min', today);
+        document.getElementById('checkOut').setAttribute('min', today);
+        
+        // Initialize tours display
+        renderTours('all');
+        renderReviews();
+        renderPartners();
+        
+        // Start booking ticker
+        startBookingsTicker();
+    });
+
+    function handleDestinationInput(value) {
+        const list = document.getElementById('autocompleteList');
+        const input = value.toLowerCase();
+        
+        if (input.length === 0) {
+            list.classList.remove('active');
+            return;
+        }
+
+        const filtered = mockData.destinations.filter(dest => 
+            dest.toLowerCase().includes(input)
+        );
+
+        if (filtered.length === 0) {
+            list.classList.remove('active');
+            return;
+        }
+
+        list.innerHTML = filtered.map((dest, index) => 
+            `<li onclick="selectDestination('${dest}')">${dest}</li>`
+        ).join('');
+        list.classList.add('active');
+    }
+
+    function selectDestination(destination) {
+        document.getElementById('destination').value = destination;
+        document.getElementById('autocompleteList').classList.remove('active');
+    }
+
+    function handleSearch(event) {
+        event.preventDefault();
+        const destination = document.getElementById('destination').value;
+        const checkIn = document.getElementById('checkIn').value;
+        const checkOut = document.getElementById('checkOut').value;
+        const guests = document.getElementById('guests').value;
+        const tripType = document.getElementById('tripType').value;
+
+        alert(`🎉 Search Results:\n\nDestination: ${destination}\nDates: ${checkIn} to ${checkOut}\nGuests: ${guests}\nTrip Type: ${tripType}\n\nShowing available tours below!`);
+        
+        document.getElementById('breadcrumbCurrent').textContent = destination || 'Tours';
+        window.scrollTo({ top: document.querySelector('.section').offsetTop, behavior: 'smooth' });
+    }
+
+    function openSearchModal(event) {
+        if (event) event.preventDefault();
+        document.getElementById('accountModal').classList.remove('active');
+        window.scrollTo({ top: document.querySelector('.hero').offsetTop, behavior: 'smooth' });
+    }
+
+    // ==================== TOURS RENDERING ====================
+    let currentFilter = 'all';
+
+    function filterTours(category) {
+        currentFilter = category;
+        
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        event.target.classList.add('active');
+
+        renderTours(category);
+    }
+
+    function renderTours(category) {
+        const carousel = document.getElementById('toursCarousel');
+        let tours = mockData.tours;
+
+        if (category !== 'all') {
+            tours = tours.filter(tour => tour.category === category);
+        }
+
+        carousel.innerHTML = tours.map(tour => `
+            <div class="tour-card">
+                <div class="tour-image">
+                    <span>${tour.image}</span>
+                    <div class="tour-badge">${tour.badge}</div>
+                </div>
+                <div class="tour-content">
+                    <h3 class="tour-title">${tour.title}</h3>
+                    <p class="tour-duration">📍 ${tour.destination}</p>
+                    <div class="tour-rating">
+                        <span class="stars">${'⭐'.repeat(Math.floor(tour.rating))}</span>
+                        <span>${tour.rating} (${tour.reviews})</span>
+                    </div>
+                    <div class="tour-price">
+                        $${tour.price}
+                        <div class="tour-price-label">per person</div>
+                    </div>
+                    <button class="tour-cta" onclick="bookTour(${tour.id})">Book Now</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function bookTour(tourId) {
+        const tour = mockData.tours.find(t => t.id === tourId);
+        if (tour) {
+            alert(`Great choice! 🎉\n\n${tour.title}\n$${tour.price} per person\n\nProceeding to booking...`);
+            openAccountModal();
+        }
+    }
+
+    // ==================== REVIEWS RENDERING ====================
+    let currentReviewIndex = 0;
+
+    function renderReviews() {
+        const carousel = document.getElementById('reviewsCarousel');
+        carousel.innerHTML = mockData.reviews.slice(0, 2).map(review => `
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="review-author">${review.author}</span>
+                    <span class="review-date">${review.date}</span>
+                </div>
+                <div class="review-stars">${'⭐'.repeat(review.rating)}</div>
+                <p class="review-text">"${review.text}"</p>
+            </div>
+        `).join('');
+    }
+
+    // ==================== PARTNERS RENDERING ====================
+    function renderPartners() {
+        const carousel = document.getElementById('partnersCarousel');
+        carousel.innerHTML = mockData.partners.map(partner => `
+            <div class="partner-logo">${partner}</div>
+        `).join('');
+    }
+
+    // ==================== BOOKINGS TICKER ====================
+    function startBookingsTicker() {
+        let index = 0;
+        setInterval(() => {
+            const ticker = document.getElementById('tickerContent');
+            ticker.textContent = mockData.bookingNotifications[index % mockData.bookingNotifications.length] + ' just now';
+            index++;
+        }, 5000);
+    }
+
+    // ==================== ACCOUNT MODAL ====================
+    function openAccountModal(event) {
+        if (event) event.preventDefault();
+        document.getElementById('accountModal').classList.add('active');
+    }
+
+    function closeAccountModal() {
+        document.getElementById('accountModal').classList.remove('active');
+    }
+
+    function handleSignup(event) {
+        event.preventDefault();
+        alert('✅ Account created successfully!\n\nWelcome to VistaVoyage! Check your email for verification.');
+        closeAccountModal();
+    }
+
+    function loginWith(provider) {
+        alert(`Connecting to ${provider.toUpperCase()}...\n\n(Demo) Redirect to ${provider} login page`);
+    }
+
+    function toggleLoginMode() {
+        alert('Switching to login mode...\n\n(Demo) Would show login form');
+    }
+
+    // ==================== CHAT WIDGET ====================
+    function toggleChat() {
+        const chatWindow = document.getElementById('chatWindow');
+        chatWindow.classList.toggle('active');
+        
+        if (chatWindow.classList.contains('active')) {
+            openChat();
+        } else {
+            closeChat();
+        }
+    }
+
+    function openChat(event) {
+        if (event) event.preventDefault();
+        const chatWindow = document.getElementById('chatWindow');
+        const bottomNav = document.querySelector('.bottom-nav');
+        const chatWidget = document.getElementById('chatWidget');
+        
+        chatWindow.classList.add('active');
+        if (bottomNav) bottomNav.classList.add('hidden');
+        
+        setTimeout(() => {
+            document.getElementById('chatMessages').scrollTop = 
+            document.getElementById('chatMessages').scrollHeight;
+        }, 100);
+    }
+
+    function closeChat() {
+        const chatWindow = document.getElementById('chatWindow');
+        const bottomNav = document.querySelector('.bottom-nav');
+        
+        chatWindow.classList.remove('active');
+        if (bottomNav && window.innerWidth <= 768) bottomNav.classList.remove('hidden');
+    }
+
+    function sendChatMessage() {
+        const input = document.getElementById('chatInput');
+        const message = input.value.trim();
+        
+        if (!message) return;
+
+        // Add user message
+        addChatMessage(message, 'user');
+        input.value = '';
+        input.style.height = 'auto';
+
+        // Simulate agent typing
+        showTypingIndicator();
+
+        // Send response after delay
+        setTimeout(() => {
+            removeTypingIndicator();
+            const response = generateChatResponse(message);
+            addChatMessage(response, 'agent');
+        }, 2000 + Math.random() * 1500);
+    }
+
+    function handleQuickReply(action) {
+        addChatMessage(getQuickReplyText(action), 'user');
+        
+        showTypingIndicator();
+        setTimeout(() => {
+            removeTypingIndicator();
+            const responses = mockData.chatResponses[action]?.options || [];
+            responses.forEach((response, index) => {
+                setTimeout(() => {
+                    addChatMessage(response, 'agent');
+                }, index * 800);
+            });
+        }, 1500);
+    }
+
+    function getQuickReplyText(action) {
+        const texts = {
+            pricing: 'Tell me about pricing',
+            availability: 'When can I travel?',
+            booking: 'How do I book?',
+            whatsapp: 'Contact me via WhatsApp'
+        };
+        return texts[action] || action;
+    }
+
+    function generateChatResponse(userMessage) {
+        const message = userMessage.toLowerCase();
+        
+        if (message.includes('price') || message.includes('cost')) {
+            return mockData.chatResponses.pricing.quick;
+        } else if (message.includes('when') || message.includes('date') || message.includes('available')) {
+            return mockData.chatResponses.availability.quick;
+        } else if (message.includes('book') || message.includes('how')) {
+            return mockData.chatResponses.booking.quick;
+        } else if (message.includes('whatsapp') || message.includes('call')) {
+            return mockData.chatResponses.whatsapp.quick;
+        } else {
+            return mockData.chatResponses.default.quick;
+        }
+    }
+
+    function addChatMessage(text, sender) {
+        const messagesDiv = document.getElementById('chatMessages');
+        const messageEl = document.createElement('div');
+        messageEl.className = `message ${sender}`;
+        messageEl.innerHTML = `<div class="message-bubble">${text}</div>`;
+        messagesDiv.appendChild(messageEl);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function showTypingIndicator() {
+        const messagesDiv = document.getElementById('chatMessages');
+        const typing = document.createElement('div');
+        typing.className = 'message agent';
+        typing.id = 'typingIndicator';
+        typing.innerHTML = `
+            <div class="message-bubble typing-indicator">
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+            </div>
+        `;
+        messagesDiv.appendChild(typing);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+        const typing = document.getElementById('typingIndicator');
+        if (typing) typing.remove();
+    }
+
+    function handleChatKeyPress(event) {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            sendChatMessage();
+        }
+    }
+
+    // ==================== RESOURCES ====================
+    function downloadResource(resourceName) {
+        alert(`📥 Downloading: ${resourceName}\n\n(Demo) File download initiated.\nCheck your downloads folder.`);
+    }
+
+    function subscribeNewsletter() {
+        const email = document.getElementById('newsletterEmail').value;
+        if (email) {
+            alert(`✅ Subscribed!\n\nEmail: ${email}\n\nCheck your inbox for exclusive travel deals!`);
+            document.getElementById('newsletterEmail').value = '';
+        }
+    }
+
+    // ==================== MISC ====================
+    function scrollToHome(event) {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Responsive adjustments
+    window.addEventListener('resize', function() {
+        const bottomNav = document.querySelector('.bottom-nav');
+        const chatWindow = document.getElementById('chatWindow');
+        
+        if (window.innerWidth > 768 && bottomNav && bottomNav.classList.contains('hidden')) {
+            if (!chatWindow.classList.contains('active')) {
+                bottomNav.classList.remove('hidden');
+            }
+        }
+    });
+
+    // Close autocomplete when clicking outside
+    document.addEventListener('click', function(event) {
+        const autocomplete = document.getElementById('autocompleteList');
+        const input = document.getElementById('destination');
+        
+        if (event.target !== input) {
+            autocomplete.classList.remove('active');
+        }
+    });
+</script>
+
+</body>
+</html>
